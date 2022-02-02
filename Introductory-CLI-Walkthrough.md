@@ -130,35 +130,55 @@ $ ajc task watch
 [13:08:41] 24YUZF4MzOCLgI7kpwrGtT4lYnS: queue: EMAIL type: email:new tries: 0 state: active
 [13:08:41] 24YUZF4MzOCLgI7kpwrGtT4lYnS: queue: EMAIL type: email:new tries: 1 state: complete
 
-## Listing Queues
+## Listing Queues and Tasks
 
 You can see all your queues with some basic statusses:
 
 ```
 $ ajc queue ls
-╭─────────────────────────────────────────────────────────────────────────────╮
-│                                 Work Queues                                 │
-├─────────┬───────┬───────┬──────────┬───────────┬───────────┬────────────────┤
-│ Name    │ Items │ Size  │ Replicas │ Max Tries │ Max Items │ Max Concurrent │
-├─────────┼───────┼───────┼──────────┼───────────┼───────────┼────────────────┤
-│ EMAIL   │ 0     │ 0 B   │ 1        │ 50        │ unlimited │ 100            │
-│ DEFAULT │ 3     │ 489 B │ 1        │ 100       │ unlimited │ 100            │
-╰─────────┴───────┴───────┴──────────┴───────────┴───────────┴────────────────╯
 ```
-
-## Listing Tasks
 
 You can see tasks and their statusses:
 
 ```
 $ ajc task ls
-╭───────────────────────────────────────────────────────────────────────────────────────────────╮
-│                                            5 Tasks                                            │
-├─────────────────────────────┬───────────┬────────────────────────┬──────────┬─────────┬───────┤
-│ ID                          │ Type      │ Created                │ State    │ Queue   │ Tries │
-├─────────────────────────────┼───────────┼────────────────────────┼──────────┼─────────┼───────┤
-│ 24YUZF4MzOCLgI7kpwrGtT4lYnS │ email:new │ 02 Feb 22 13:04:26 UTC │ complete │ EMAIL   │ 1     │
-│ 24YV5AyE6epR8XMpIdIzcppYyBK │ email:new │ 02 Feb 22 13:08:41 UTC │ complete │ EMAIL   │ 1     │
-╰─────────────────────────────┴───────────┴────────────────────────┴──────────┴─────────┴───────╯
 ```
 
+And a general overview:
+
+```
+$ ajc info
+Tasks Storage:
+
+         Entries: 5 @ 2.2 KiB
+    Memory Based: false
+        Replicas: 1
+  Archive Period: forever
+     First Entry: 02 Feb 22 13:01:19 UTC (14m24s)
+     Last Update: 02 Feb 22 13:08:41 UTC (7m2s)
+
+DEFAULT Work Queue:
+
+         Entries: 3 @ 489 B
+    Memory Based: false
+        Replicas: 1
+  Archive Period: forever
+  Max Task Tries: 100
+    Max Run Time: 1m0s
+  Max Concurrent: 100
+     Max Entries: unlimited
+      First Item: 02 Feb 22 13:01:19 UTC (14m24s)
+       Last Item: 02 Feb 22 13:02:16 UTC (13m27s)
+
+EMAIL Work Queue:
+
+         Entries: 0 @ 0 B
+    Memory Based: false
+        Replicas: 1
+  Archive Period: forever
+  Max Task Tries: 50
+    Max Run Time: 1h0m0s
+  Max Concurrent: 100
+     Max Entries: unlimited
+       Last Item: 02 Feb 22 13:08:41 UTC (7m2s)
+```
