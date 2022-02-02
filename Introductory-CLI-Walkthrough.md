@@ -129,3 +129,36 @@ $ ajc task watch
 [14:08:41] 24YUZF4MzOCLgI7kpwrGtT4lYnS: queue: EMAIL type: email:new tries: 0 state: new
 [13:08:41] 24YUZF4MzOCLgI7kpwrGtT4lYnS: queue: EMAIL type: email:new tries: 0 state: active
 [13:08:41] 24YUZF4MzOCLgI7kpwrGtT4lYnS: queue: EMAIL type: email:new tries: 1 state: complete
+
+## Listing Queues
+
+You can see all your queues with some basic statusses:
+
+```
+$ ajc queue ls
+╭─────────────────────────────────────────────────────────────────────────────╮
+│                                 Work Queues                                 │
+├─────────┬───────┬───────┬──────────┬───────────┬───────────┬────────────────┤
+│ Name    │ Items │ Size  │ Replicas │ Max Tries │ Max Items │ Max Concurrent │
+├─────────┼───────┼───────┼──────────┼───────────┼───────────┼────────────────┤
+│ EMAIL   │ 0     │ 0 B   │ 1        │ 50        │ unlimited │ 100            │
+│ DEFAULT │ 3     │ 489 B │ 1        │ 100       │ unlimited │ 100            │
+╰─────────┴───────┴───────┴──────────┴───────────┴───────────┴────────────────╯
+```
+
+## Listing Tasks
+
+You can see tasks and their statusses:
+
+```
+$ ajc task ls
+╭───────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                            5 Tasks                                            │
+├─────────────────────────────┬───────────┬────────────────────────┬──────────┬─────────┬───────┤
+│ ID                          │ Type      │ Created                │ State    │ Queue   │ Tries │
+├─────────────────────────────┼───────────┼────────────────────────┼──────────┼─────────┼───────┤
+│ 24YUZF4MzOCLgI7kpwrGtT4lYnS │ email:new │ 02 Feb 22 13:04:26 UTC │ complete │ EMAIL   │ 1     │
+│ 24YV5AyE6epR8XMpIdIzcppYyBK │ email:new │ 02 Feb 22 13:08:41 UTC │ complete │ EMAIL   │ 1     │
+╰─────────────────────────────┴───────────┴────────────────────────┴──────────┴─────────┴───────╯
+```
+
