@@ -2,7 +2,7 @@ A task is the basic item of work that is scheduled and processed by a Handler.
 
 ## Task Storage
 
-Tasks are stored in NATS JetStream in a Stream called `CHORIA_AJ_TASKS`. Every Task is stored in a subject keyed by it's ID `CHORIA_AJ.T.<TASK ID>`.
+Tasks are stored in NATS JetStream in a Stream called `CHORIA_AJ_TASKS`. Every Task is stored in a subject keyed by it's ID `CHORIA_AJ.T.<TASK ID>`. Tasks must have unique IDs.
 
 Task storage defaults to being File based and non replicated with no limits on the number of Tasks or how long they are retained. It's recommended that an appropriate retention time is set as detailed below.
 
