@@ -101,7 +101,7 @@ client, err := asyncjobs.NewClient(
   // Schedules retries on a jittering backoff between 1 and 10 minutes
   asyncjobs.RetryBackoffPolicy(asyncjobs.RetryLinearTenMinutes),
   // Connects to a queue that should already exist
-  asyncjobs.WorkQueue(&asyncjobs.Queue{Name: "EMAIL", NoCreate: true}))
+  asyncjobs.BindWorkQueue("EMAIL"))
 panicIfErr(err)
 
 router := asyncjobs.NewTaskRouter()
