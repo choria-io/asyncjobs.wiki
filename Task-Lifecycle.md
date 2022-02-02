@@ -1,6 +1,48 @@
-Tasks have many possible states and the processor will update the task as it traverses the various states.
+A task is the basic item of work that is scheduled and processed by a Handler.
+
+## Task Storage
+
+Tasks are stored in NATS JetStream in a Stream called `CHORIA_AJ_TASKS`. Every Task is stored in a subject keyed by it's ID `CHORIA_AJ.T.<TASK ID>`.
+
+Task storage defaults to being File based and non replicated with no limits on the number of Tasks or how long they are retained. It's recommended that an appropriate retention time is set as detailed below.
+
+On a new setup the Task storage can be initialized with different defaults:
+
+```
+$ ajc tasks initialize --retention 1h --memory --replicas 1
+Tasks Storage:
+
+         Entries: 0 @ 0 B
+    Memory Based: true
+        Replicas: 1
+  Archive Period: 1h0m0s
+```
+
+In code this can be done first time a client starts:
+
+```go
+client, err := asyncjobs.NewClient(
+        asyncjobs.NatsContext("AJC"), 
+        asyncjobs.MemoryStorage(), 
+        asyncjobs.StoreReplicas(1), 
+        asyncjobs.TaskRetention(time.Hour))
+```
+
+Once created the Retention period can be adjusted:
+
+```
+$ ajc tasks configure 5h
+Tasks Storage:
+
+         Entries: 0 @ 0 B
+    Memory Based: true
+        Replicas: 1
+  Archive Period: 5h0m0s
+```
 
 ## Task States
+
+Tasks have many possible states and the processor will update the task as it traverses the various states.
 
 |State|Description|
 |-----|-----------|
