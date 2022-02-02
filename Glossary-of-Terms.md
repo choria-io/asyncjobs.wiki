@@ -27,3 +27,5 @@ The Router locates handlers for a particular task using the `Type` field as a ma
 ## Task
 
 A task is a specific kind of Work Item that is handled by a Handler via a Router, this is the main processible unit. In time we anticipate other kinds of Item for example Scheduled items, now the only kind of Item is a Task.
+
+Task have time stamps, statusses and more. See [Task Lifecycle](Task-Lifecycle).
