@@ -14,23 +14,17 @@ First an example passing in a already prepared nats connection:
 
 ```go
 nc, err := nats.Connect("localhost:4222")
-if err != nil {
-  panic(err)
-}
+panicIfErr(err)
 
 client, err := asyncjobs.NewClient(asyncjobs.NatsConn(nc))
-if err != nil {
-  panic(err)
-}
+panicIfErr(err)
 ```
 
 Or if you have a NATS Context called `AJC` you can use it:
 
 ```go
 client, err := asyncjobs.NewClient(asyncjobs.NatsContext("AJC"))
-if err != nil {
-  panic(err)
-}
+panicIfErr(err)
 ```
 
 In both cases a number of options can be supplied to log disconnections, reconnections and more. 
@@ -60,7 +54,7 @@ First we have a simplistic helper to create a map that describes an email:
 
 ```go
 func newEmail(to, subject, body string) interface{} {
-  return map[string]string{"to": to, "subject": subject, "body": body}
+        return map[string]string{"to": to, "subject": subject, "body": body}
 }
 ```
 
@@ -68,8 +62,8 @@ Now we can create a new email task and enqueue it:
 
 ```go
 client, err := asyncjobs.NewClient(
-  asyncjobs.NatsContext("EMAIL"), 
-  asyncjobs.WorkQueue(&asyncjobs.Queue{Name: "EMAIL", NoCreate: true}))
+        asyncjobs.NatsContext("EMAIL"), 
+        asyncjobs.WorkQueue(&asyncjobs.Queue{Name: "EMAIL", NoCreate: true}))
 panicIfErr(err)
 
 email := newEmail("user@example.net", "Test Subject", "Test Body")
@@ -91,26 +85,26 @@ We'll show a few more options than typical to get a feel for what's possible.
 
 ```go
 client, err := asyncjobs.NewClient(
-  asyncjobs.NatsContext("EMAIL"),
-  // 10 Tasks handled by this process concurrently
-  asyncjobs.ClientConcurrency(10),
-  // Prometheus stats on 0.0.0.0:8080/metrics
-  asyncjobs.PrometheusListenPort(8080), 
-  // Logs using an already-prepared logger
-  asyncjobs.CustomLogger(log),
-  // Schedules retries on a jittering backoff between 1 and 10 minutes
-  asyncjobs.RetryBackoffPolicy(asyncjobs.RetryLinearTenMinutes),
-  // Connects to a queue that should already exist
-  asyncjobs.BindWorkQueue("EMAIL"))
+        asyncjobs.NatsContext("EMAIL"),
+        // 10 Tasks handled by this process concurrently
+        asyncjobs.ClientConcurrency(10),
+        // Prometheus stats on 0.0.0.0:8080/metrics
+        asyncjobs.PrometheusListenPort(8080), 
+        // Logs using an already-prepared logger
+        asyncjobs.CustomLogger(log),
+        // Schedules retries on a jittering backoff between 1 and 10 minutes
+        asyncjobs.RetryBackoffPolicy(asyncjobs.RetryLinearTenMinutes),
+        // Connects to a queue that should already exist
+        asyncjobs.BindWorkQueue("EMAIL"))
 panicIfErr(err)
 
 router := asyncjobs.NewTaskRouter()
 err = router.Handler("email:new", func(ctx context.Context, task *asyncjobs.Task) (interface{}, error) {
-  log.Printf("Processing task %s", task.ID)
+        log.Printf("Processing task %s", task.ID)
 
-  // do work here
+        // do work here using task.Payload
 
-  return "sent", nil
+        return "sent", nil
 })
 panicIfErr(err)
 
