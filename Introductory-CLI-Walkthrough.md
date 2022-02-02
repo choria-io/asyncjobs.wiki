@@ -2,12 +2,14 @@ This is a basic walkthrough of publishing Tasks and handling them using the CLI.
 
 This is essentially the CLI version of [Introductory Golang Walkthrough](Introductory-Golang-Walkthrough).
 
+This guide is known to work with Release 0.0.1
+
 ## Requirements
 
 You'll need the [NATS CLI](github.com/nats-io/natscli), an optional JetStream Server and the Async Jobs CLI,
 
 ```
-$ go install github.com/choria-io/asyncjobs/ajc@latest
+$ go install github.com/choria-io/asyncjobs/ajc@v0.0.1
 ```
 
 ### JetStream
