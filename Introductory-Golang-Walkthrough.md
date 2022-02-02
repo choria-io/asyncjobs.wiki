@@ -2,6 +2,8 @@ This is a basic walkthrough of publishing Tasks and handling Tasks in Go. A more
 
 This is an introductory guide, we have extensive [Go reference documentation](https://pkg.go.dev/github.com/choria-io/asyncjobs).
 
+This guide is known to work with Release 0.0.1
+
 ## Connecting to JetStream
 
 A connection to a JetStream server is needed, you can either prepare a connecting yourself or pass in the name of a [NATS Context](https://docs.nats.io/using-nats/nats-tools/nats_cli#nats-contexts)
