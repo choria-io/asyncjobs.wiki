@@ -40,6 +40,32 @@ Tasks Storage:
   Archive Period: 5h0m0s
 ```
 
+## Task Properties
+
+Tasks have a number of properties that can influence their processing:
+
+|Property|Description|
+|--------|-----------|
+|`Type`  |A string like `email:new`, the task router would dispatch the Taek to any Handler like `email:new`, `email` or ``|
+|`Payload`|The content of the task which the handler can read to influence what it does|
+|`Deadline`|Before calling the Handler the Task Deadline will be checked, tasks past their Deadlne will not be processed|
+
+Setting other properties on new Tasks should be avoided.
+
+## Task Outcomes
+
+During the lifecycle of a task various properties will be set, `State` is the main one that can be updated many times as per the below section, others will also be set though:
+
+|Property|Description|
+|--------|-----------|
+|`Queue` |Once enqueued this will be the Queue name it is stored in|
+|`Result`|On success this structure will be set with the time of completion and the result payload|
+|`State`|As in the section below|
+|`CreatedAt`|A time-stamp indicating when the task was firt enqueued|
+|`LastTriedAt`|When not nil, this is the last time-stamp a handler was called|
+|`Tries`|Is how many times the task have been sent to Handlers|
+|`LastErr`|When not empty this is the text of the most recent error from the Handler|
+
 ## Task States
 
 Tasks have many possible states and the processor will update the task as it traverses the various states.
