@@ -97,7 +97,7 @@ client, _ := ayncjobs.NewClient(
 
 Here we configure the client that whenever it sets a task to either `TaskStateExpired` or `TaskStateCompleted` it should save the state and then discard the Task.
 
-The Task is first saved to allow any processes watching task life cycles to get notified. This behavior will change once https://github.com/choria-io/asyncjobs/issues/15 is completed.
+The Task is first saved to allow any processes watching task life cycles to get notified. This behavior will change once [#15](https://github.com/choria-io/asyncjobs/issues/15) is completed.
 
 ## Flow Diagram
 
