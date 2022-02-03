@@ -75,13 +75,23 @@ Tasks have many possible states and the processor will update the task as it tra
 |`TaskStateUnknown`|No state is set in the task, uninitialised or corrupt task|
 |`TaskStateNew`|A brand new task, either never processed or possibly not enqueued|
 |`TaskStateActive`|A task that is being handled by a handler|
-|`TaskStateRetry`|A task that had a previous failure and is now scheduled for later retry|
+|`TaskStateRetry`|A task that had a previous failure and is now scheduled for later retry or one that was manually retried|
 |`TaskStateExpired`|A task that was attempted to be processed but at that time it exceeded its deadline|
 |`TaskStateTerminated`|A handler returned an `ErrTerminateTask` error and so will not be retried again|
 |`TaskStateCompleted`|Succesful completed task|
 |`TaskStateQueueError`|Task was created but the Work Queue entry could not be made|
 
 Some termination states like when a Queue is configured to only keep Tasks for 5 Hours but a task has had no processor for that entire period will not be reflected in the task state - the task will simply be orphaned.
+
+## Retrying a Task
+
+While a Task is still in the Task Store and if it's ID is known it can be retried. Any Work Queue items for the disk will be discarded, the task will be set to `TaskStateRetry`, it's `Result` will be discarded and it will be enqueued again for processing.
+
+```go
+err = client.RetryTaskByID(ctx, "24atXzUomFeTt4OK4yNJNafNQR3")
+```
+
+The CLI can also retry tasks using `ajc task retry 24atXzUomFeTt4OK4yNJNafNQR3`.
 
 ## End State Discard
 
