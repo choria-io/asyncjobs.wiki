@@ -83,7 +83,7 @@ Tasks have many possible states and the processor will update the task as it tra
 
 Some termination states like when a Queue is configured to only keep Tasks for 5 Hours but a task has had no processor for that entire period will not be reflected in the task state - the task will simply be orphaned.
 
-## Retrying a Task
+## Retrying a Task
 
 While a Task is still in the Task Store and if it's ID is known it can be retried. Any Work Queue items for the disk will be discarded, the task will be set to `TaskStateRetry`, it's `Result` will be discarded and it will be enqueued again for processing.
 
