@@ -81,7 +81,23 @@ Tasks have many possible states and the processor will update the task as it tra
 |`TaskStateCompleted`|Succesful completed task|
 |`TaskStateQueueError`|Task was created but the Work Queue entry could not be made|
 
-Some termination states like when a Queue is configured to only keep taskes for 5 Hours but a task has had no processor for that entire period will not be reflected in the task state - the task will simply be orphaned.
+Some termination states like when a Queue is configured to only keep Tasks for 5 Hours but a task has had no processor for that entire period will not be reflected in the task state - the task will simply be orphaned.
+
+## End State Discard
+
+With no additional actions Tasks are kept either forever or, as above, based on Task Store retention policy.
+
+The client can be configured to discard certain Tasks though:
+
+```go
+client, _ := ayncjobs.NewClient(
+        ayncjobs.NatsConn(nc), 
+        DiscardTaskStates(TaskStateExpired, TaskStateCompleted))
+```
+
+Here we configure the client that whenever it sets a task to either `TaskStateExpired` or `TaskStateCompleted` it should save the state and then discard the Task.
+
+The Task is first saved to allow any processes watching task life cycles to get notified. This behavior will change once https://github.com/choria-io/asyncjobs/issues/15 is completed.
 
 ## Flow Diagram
 
