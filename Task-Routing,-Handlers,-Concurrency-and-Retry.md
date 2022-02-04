@@ -86,9 +86,9 @@ You can adjust this once created using `ajc queue configure EMAIL --concurrent 1
 
 ## Task Runtime and Max Tries
 
-The Queue defines how long a Task can be processed, a Task that is not done being processed by that timeout will result in a retry - on the assumption that the handler has crashed.
+The Queue defines how long a Task can be processed, a Task that is not done being processed by that timeout will result in a retry - on the assumption that the handler has crashed. You should set the timeout carefully to avoid duplicate task handling.
 
-```
+```go
 queue := &asyncjobs.Queue{
 	Name: "EMAIL",
 	MaxRunTime: time.Hour,
