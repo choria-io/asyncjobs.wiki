@@ -63,7 +63,7 @@ There are 2 kinds of Concurrency control in effect at any time: Client and Queue
 Every client can limit how many concurrent tasks it wish to handle. You might have 4 cores in your instance and so want to run only 4 Handlers at a time.
 
 ```go
-client, err := asyncjobs.NewClient(asyncjobs.NatsContext("AJC"), asyncjobs.ClientConcurrency(runtime.NumCPU()))
+client, err := asyncjobs.NewClient(asyncjobs.ClientConcurrency(runtime.NumCPU()))
 ```
 
 Here we set the client to use `runtime.NumCPU()` to dynamically allocate maximum concurrency based on available logical CPUs.
