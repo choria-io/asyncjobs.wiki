@@ -4,7 +4,7 @@ Handlers is how Tasks get executed, typically this is code you provide written i
 
 ## Example
 
-Below is a handler that sends an email, the task Payload is a serialized object describing an email to sent.  The deadlines and timeouts are extracted from the Context and the mail is sent.
+Below is a handler that sends an email, the task Payload is a serialized object describing an email to send.  The deadlines and timeouts are extracted from the Context and the mail is sent.
 
 The Task handler then is a single-purpose piece of code capable of handling 1 type of Task.
 
