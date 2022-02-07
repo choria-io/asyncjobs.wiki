@@ -42,14 +42,14 @@ On the wire the messages look like here, with timestamps being in UnixNanos
 
 ```json
 {
+  "event_id": "24m5b2kvgOHl8Fw8Ytoc0apsHEc",
+  "type": "io.choria.asyncjobs.v1.task_state",
+  "timestamp": 1644222988000000000,
   "task_id": "24m5b1DarUGFZYz6SN6A1rAbeuo",
   "state": "complete",
   "tries": 1,
   "queue": "DEFAULT",
   "task_type": "email:new",
-  "task_age": 6490159,
-  "event_id": "24m5b2kvgOHl8Fw8Ytoc0apsHEc",
-  "type": "io.choria.asyncjobs.v1.task_state",
-  "timestamp": 1644222988000000000
+  "task_age": 6490159
 }
 ```
