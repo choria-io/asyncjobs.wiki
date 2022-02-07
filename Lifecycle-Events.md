@@ -18,11 +18,9 @@ sub, err := nc.SubscribeSync(asyncjobs.EventsSubjectWildcard)
 panicIfErr(err)
 
 for {
-	msg, err := sub.NextMsg(time.Minute)
-	panicIfErr(err)
+	msg, _ := sub.NextMsg(time.Minute)
 
-	event, kind, err := asyncjobs.ParseEventJSON(msg.Data)
-	panicIfErr(err)
+	event, kind, := asyncjobs.ParseEventJSON(msg.Data)
 
 	switch e := event.(type) {
 	case asyncjobs.TaskStateChangeEvent:
