@@ -24,8 +24,14 @@ Handlers are functions that can process a task with the signature `func(context.
 
 The Router locates handlers for a particular task using the `Type` field as a matcher.
 
+See [Routing, Handlers, Concurrency and Retry](Routing,-Handlers,-Concurrency-and-Retry).
+
 ## Task
 
 A task is a specific kind of Work Item that is handled by a Handler via a Router, this is the main processible unit. In time we anticipate other kinds of Item for example Scheduled items, now the only kind of Item is a Task.
 
-Task have time stamps, statusses and more. See [Task Lifecycle](Task-Lifecycle).
+Task have time stamps, statuses and more. See [Task Lifecycle](Task-Lifecycle).
+
+## Lifecycle Event
+
+Events are small messages published to notify listeners about the state of changes. Today only Task State changes are reported, in future we will report more such as Processor start and stop etc.
