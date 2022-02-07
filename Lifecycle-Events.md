@@ -19,7 +19,6 @@ panicIfErr(err)
 
 for {
 	msg, _ := sub.NextMsg(time.Minute)
-
 	event, kind, _ := asyncjobs.ParseEventJSON(msg.Data)
 
 	switch e := event.(type) {
