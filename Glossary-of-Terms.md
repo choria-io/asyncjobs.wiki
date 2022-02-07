@@ -35,3 +35,5 @@ Task have time stamps, statuses and more. See [Task Lifecycle](Task-Lifecycle).
 ## Lifecycle Event
 
 Events are small messages published to notify listeners about the state of changes. Today only Task State changes are reported, in future we will report more such as Processor start and stop etc.
+
+See [Lifecycle Events](Lifecycle-Events)
