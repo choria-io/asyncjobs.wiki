@@ -38,18 +38,18 @@ This event type is published for any state change of a Task, using it you can wa
 
 These events are published to `CHORIA_AJ.E.task_state.*` with the last token being the Job ID.
 
-On the wire the messages look like here, with timestamps being in UnixNanos
+On the wire the messages look like here, with `task_age` being a go Duration.
 
 ```json
 {
-  "event_id": "24m5b2kvgOHl8Fw8Ytoc0apsHEc",
+  "event_id": "24mHmiRY9eQCVU4xuHwsztJ2MJH",
   "type": "io.choria.asyncjobs.v1.task_state",
-  "timestamp": 1644222988000000000,
-  "task_id": "24m5b1DarUGFZYz6SN6A1rAbeuo",
+  "timestamp": "2022-02-07T10:16:42Z",
+  "task_id": "24mHmkobHqLE6bxiWPTwuV30xrO",
   "state": "complete",
   "tries": 1,
   "queue": "DEFAULT",
   "task_type": "email:new",
-  "task_age": 6490159
+  "task_age": 4037478
 }
 ```
