@@ -1,0 +1,90 @@
+We want to make it really easy to run handler services in Docker, toword that version `0.0.4` introduces a packager that can create containers on your behalf.
+
+## Preparing Handlers
+
+The idea is that you would create a Handler per Go package, the packager will then pull in all the configured handlers into a small microservice.
+
+```go
+package handler
+
+import (
+	aj "github.com/choria-io/asyncjobs"
+)
+
+func AsyncJobHandler(ctx context.Context, log aj.Logger, task *aj.Task) (interface{}, error) {
+	// process your email
+}
+```
+
+Place this in any package you like, for example `git.example.com/example/email/new`. You can have many handlers, as long as they are in packages like here.
+
+## Packaging
+
+In a empty directory create a file `asyncjobs.yaml` with the following content:
+
+```yaml
+nats: AJ_EMAIL
+queue: EMAIL
+name: git.example.com/example
+asyncjobs: latest
+tasks:
+  - type: email:new
+    package:  git.example.com/example/email/new
+```
+
+The `asyncjobs` key is the version of `github.com/choria-io/asyncjobs` to use, this will default to the CLI version.
+
+Next we create our package:
+
+```
+$ ajc package docker
+INFO[20:01:31] Run docker build to build your package
+$ ls -l
+total 12
+-rw-rw-r-- 1 rip rip  166 Feb  8 17:48 asyncjobs.yaml
+-rw-r--r-- 1 rip rip  713 Feb  8 20:01 Dockerfile
+-rw-r--r-- 1 rip rip 2540 Feb  8 20:01 main.go
+```
+
+You see we have a `main.go` that will be built into a container:
+
+```
+$ docker build . --tag example/email:latest
+$ docker push example/email:latest
+```
+
+## Running
+
+The container will rely on a NATS Context for connectivity options, lets create one in the same directory:
+
+```
+$ pwd 
+/home/myname/work/email_service
+$ XDG_CONFIG_HOME=`pwd` nats context add AJ_EMAIL --server nats://nats.example.net:4222
+NATS Configuration Context "AJ_EMAIL"
+
+      Server URLs: nats.example.net:4222
+             Path: /home/myname/work/email_service/nats/context/AJ_EMAIL.json
+```
+
+We can now run it:
+
+```
+$ docker run -ti -v "/home/myname/work/email_service/nats:/handler/config/nats" --rm handler
+INFO[19:07:39] Connecting using Context AJ_EMAIL consuming work queue EMAIL with concurrency 4
+WARN[19:07:39] Exposing Prometheus metrics on port 8080
+```
+
+Note we mount the `nats` configuration directory into `/handler/config/nats` which is where the container will look for the context configuration.  Should you need other supporting files like credentials you can place them in the container and reference them at their in-container paths.
+
+## Environment Configuration
+
+A few environment variables can be set to influence the container:
+
+|Variable|Description|YAML Item|
+|--------|-----------|---------|
+|`AJ_WORK_QUEUE`|The name of the Queue to connect to|`queue`|
+|`AJ_NATS_CONTEXT`|The NATS context to use for connectivity|`nats`|
+|`XDG_CONFIG_HOME`|The prefix for NATS Context configuration, defaults to `/handler/config`| |
+|`AJ_CONCURRENCY`|The number of workers to run, defaults to `runtime.NumCPU()`| |
+|`AJ_DEBUG`|Set to `1` to enable debug logging| |
