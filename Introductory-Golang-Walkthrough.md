@@ -99,7 +99,7 @@ client, err := asyncjobs.NewClient(
 panicIfErr(err)
 
 router := asyncjobs.NewTaskRouter()
-err = router.Handler("email:new", func(ctx context.Context, task *asyncjobs.Task) (interface{}, error) {
+err = router.Handler("email:new", func(ctx context.Context, log asyncjobs.Logger, task *asyncjobs.Task) (interface{}, error) {
         log.Printf("Processing task %s", task.ID)
 
         // do work here using task.Payload
@@ -111,6 +111,8 @@ panicIfErr(err)
 err = client.Run(ctx, routeR)
 panicIfErr(err)
 ```
+
+**NOTE:** Versions before 0.0.4 did not have the `log Logger` argument in the handler.
 
 Here we registered one handler for `email:new` and a callback that will handle that task up to 10 at a time.
 
