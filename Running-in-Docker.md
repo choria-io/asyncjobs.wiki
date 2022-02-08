@@ -1,4 +1,4 @@
-We want to make it really easy to run handler services in Docker, toword that version `0.0.3` introduces a packager that can create containers on your behalf.
+We want to make it really easy to run handler services in Docker, toword that version `0.0.4` introduces a packager that can create containers on your behalf.
 
 ## Preparing Handlers
 
@@ -30,6 +30,7 @@ asyncjobs: latest
 tasks:
   - type: email:new
     package:  git.example.com/example/email/new
+    version: v0.2.0
 ```
 
 The `asyncjobs` key is the version of `github.com/choria-io/asyncjobs` to use, this will default to the CLI version.
