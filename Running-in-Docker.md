@@ -70,7 +70,7 @@ NATS Configuration Context "AJ_EMAIL"
 We can now run it:
 
 ```
-$ docker run -ti -v "/home/myname/work/email_service/nats:/handler/config/nats" --rm handler
+$ docker run -ti -v "/home/myname/work/email_service/nats:/handler/config/nats" -p 8080:8080 --rm handler
 INFO[19:07:39] Connecting using Context AJ_EMAIL consuming work queue EMAIL with concurrency 4
 WARN[19:07:39] Exposing Prometheus metrics on port 8080
 ```
