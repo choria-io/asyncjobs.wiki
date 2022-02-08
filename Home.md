@@ -4,6 +4,7 @@
 
  * [Introductory Golang Walkthrough](Introductory-Golang-Walkthrough)
  * [Introductory CLI Walkthrough](Introductory-CLI-Walkthrough)
+ * [Running in Docker](Running-in-Docker)
  * [Feature List](Features)
 
 # Reference Topics
