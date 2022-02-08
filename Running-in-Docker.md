@@ -1,4 +1,4 @@
-We want to make it really easy to run handler services in Docker, toword that version `0.0.4` introduces a packager that can create containers on your behalf.
+We want to make it really easy to run handler services in Docker, toword that version `0.0.3` introduces a packager that can create containers on your behalf.
 
 ## Preparing Handlers
 
