@@ -40,3 +40,37 @@ Responses from your service can have these headers:
 |`AJ-Terminate`|Terminates the task via `ErrTerminateTask`, the value will be set as additional text in the error|
 
 The body of your response is taken and stored with the Task unmodified.
+
+## Demonstration
+
+To see this in action, we can use the `nats` CLI tool.
+
+```
+$ nats reply CHORIA_AJ.H.T.email:new 'success' --context AJC
+18:33:31 cnt: 1
+18:33:32 [#2] Received on subject "CHORIA_AJ.H.T.email:new":
+18:33:33 AJ-Content-Type: application/x-asyncjobs-task+json
+18:33:33 AJ-Handler-Deadline: 2022-02-09T17:34:31Z
+
+{"id":"24smZHaWnjuP371iglxeQWK7nOi","type":"email:new","queue":"DEFAULT","payload":"InsuLi4ufSI=","state":"active","created":"2022-02-09T17:28:41.943198067Z","tried":"2022-02-09T17:33:33.005041134Z","tries":5}
+```
+
+The CLI recieved the jobs with the 2 headers set and appropriate payload, it responsed with `success` and the task was completed.
+
+```
+$ ajc task view 24smZHaWnjuP371iglxeQWK7nOi --json
+{
+  "id": "24smZHaWnjuP371iglxeQWK7nOi",
+  "type": "email:new",
+  "queue": "DEFAULT",
+  "payload": "InsuLi4ufSI=",
+  "result": {
+    "payload": "dGVzdA==",
+    "completed": "2022-02-09T17:33:33.00755251Z"
+  },
+  "state": "complete",
+  "created": "2022-02-09T17:28:41.943198067Z",
+  "tried": "2022-02-09T17:33:33.007552104Z",
+  "tries": 5
+}
+```
