@@ -39,3 +39,4 @@ Responses from your service can have these headers:
 |`AJ-Error`|Indicates an error was encountered, the value is set as task error|
 |`AJ-Terminate`|Terminates the task via `ErrTerminateTask`, the value will be set as additional text in the error|
 
+The body of your response is taken and stored with the Task unmodified.
