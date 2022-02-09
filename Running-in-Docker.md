@@ -64,7 +64,7 @@ $ ajc package docker
 ├───────────┬────────┬────────────────────────────────────────────────┬─────────┤
 │ Task Type │ Remote │ Package                                        │ Version │
 ├───────────┼────────┼────────────────────────────────────────────────┼─────────┤
-│ email:new │ false  │ git.example.com/example/email/new.             │ v0.2.0  │
+│ email:new │ false  │ git.example.com/example/email/new              │ v0.2.0  │
 │ audit:log │ true   │                                                │         │
 ╰───────────┴────────┴────────────────────────────────────────────────┴─────────╯
 
