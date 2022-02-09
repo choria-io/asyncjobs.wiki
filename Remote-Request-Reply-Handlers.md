@@ -40,8 +40,8 @@ Responses from your service can have these headers:
 
 |Header|Description|
 |------|-----------|
-|`AJ-Error`|Indicates an error was encountered, the value is set as task error|
-|`AJ-Terminate`|Terminates the task via `ErrTerminateTask`, the value will be set as additional text in the error|
+|`AJ-Error`|Indicates an error was encountered, the value is set as task error, the task is retried later|
+|`AJ-Terminate`|Terminates the task via `ErrTerminateTask`, the value will be set as additional text in the error. No further retries are done|
 
 The body of your response is taken and stored with the Task unmodified.
 
