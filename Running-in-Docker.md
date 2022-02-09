@@ -29,7 +29,7 @@ name: git.example.com/example
 asyncjobs: latest
 tasks:
   - type: email:new
-    package:  git.example.com/example/email/new
+    package: git.example.com/example/email/new
     version: v0.2.0
 ```
 
