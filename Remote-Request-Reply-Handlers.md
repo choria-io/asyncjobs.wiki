@@ -2,6 +2,8 @@ Typically, and for best performance, you implement your handlers in Go and compi
 
 In order to support other programming languages we also support calling out over NATS in a [Request-Reply](https://docs.nats.io/nats-concepts/core-nats/reqreply) fashion to a service that can be programmed in any language.
 
+It's worth understanding [Routing, Handlers, Concurrency and Retry](Routing,-Handlers,-Concurrency-and-Retry) for background, these remote callout Handlers map exactly onto that model.
+
 ## Registering with the Router
 
 ```go
