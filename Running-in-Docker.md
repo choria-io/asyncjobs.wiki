@@ -31,9 +31,11 @@ tasks:
   - type: email:new
     package: git.example.com/example/email/new
     version: v0.2.0
+  - type: audit:log
+    remote: true
 ```
 
-The `asyncjobs` key is the version of `github.com/choria-io/asyncjobs` to use, this will default to the CLI version.
+The `asyncjobs` key is the version of `github.com/choria-io/asyncjobs` to use, this will default to the CLI version. We also set up a `remote: true` Task handler for `audit:log` Tasks, this will delegate to external processes, see [Remote Request Reply Handlers](Remote-Request-Reply-Handlers).
 
 Next we create our package:
 
