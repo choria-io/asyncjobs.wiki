@@ -27,6 +27,7 @@ See [Task Lifecycle](https://github.com/choria-io/asyncjobs/wiki/Task-Lifecycle)
 * Parallel processing of tasks, horizontally or vertically scaled. Run time adjustable upper boundary on a per-queue basis
 * Worker crashes does not impact the work queue
 * Handler interface with task router to select appropriate handler by task type with wildcard matches
+* Support for Handlers in all NATS Supported languages using [Remote Handlers](Remote-Request-Reply-Handlers)
 * Statistics via Prometheus
 
 ### Storage
