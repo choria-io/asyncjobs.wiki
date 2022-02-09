@@ -2,7 +2,7 @@ This is a basic walkthrough of publishing Tasks and handling Tasks in Go. A more
 
 This is an introductory guide, we have extensive [Go reference documentation](https://pkg.go.dev/github.com/choria-io/asyncjobs).
 
-This guide is known to work with Release 0.0.3
+This guide is known to work with Release 0.0.4
 
 ## Connecting to JetStream
 
@@ -111,8 +111,6 @@ panicIfErr(err)
 err = client.Run(ctx, routeR)
 panicIfErr(err)
 ```
-
-**NOTE:** Versions before 0.0.3 did not have the `log` argument in the handler.
 
 Here we registered one handler for `email:new` and a callback that will handle that task up to 10 at a time.
 
