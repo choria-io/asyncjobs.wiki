@@ -54,7 +54,7 @@ $ ajc package docker
 ├────────────────────────────────┬───────────────────────────────┤
 │ Package Name                   │ git.example.com/example       │
 │ NATS Context Name              │ AJ_EMAIL                      │
-│ Work Queue                     │ EMAIL.                        │
+│ Work Queue                     │ EMAIL                         │
 │ Task Handlers                  │ 2                             │
 │ github.com/choria-io/asyncjobs │ latest                        │
 ╰────────────────────────────────┴───────────────────────────────╯
