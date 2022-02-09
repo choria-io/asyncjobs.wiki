@@ -49,8 +49,7 @@ To see this in action, we can use the `nats` CLI tool.
 
 ```
 $ nats reply CHORIA_AJ.H.T.email:new 'success' --context AJC
-18:33:31 cnt: 1
-18:33:32 [#2] Received on subject "CHORIA_AJ.H.T.email:new":
+18:33:32 [#1] Received on subject "CHORIA_AJ.H.T.email:new":
 18:33:33 AJ-Content-Type: application/x-asyncjobs-task+json
 18:33:33 AJ-Handler-Deadline: 2022-02-09T17:34:31Z
 
