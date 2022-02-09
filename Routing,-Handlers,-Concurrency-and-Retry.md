@@ -1,6 +1,6 @@
 Processing Tasks is what it's all about, so, this is an important topic to explore and understand. It is quite simple in the general case but there are some nuances to be aware of.
 
-Handlers is how Tasks get executed, typically this is code you provide written in Go.
+Handlers is how Tasks get executed, typically this is code you provide written in Go. For a non Go solution see [Remote Request Reply Handlers](Remote-Request-Reply-Handlers).
 
 ## Example
 
