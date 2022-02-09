@@ -21,7 +21,7 @@ Here we register with the Router for tasks of type `email:new` that will call ou
 
 We implement a light-weight JSON + Headers protocol to communicate with remote services. They support returning errors including the `ErrTerminateTask` behavior.
 
-Your service must listen on `CHORIA_AJ.H.T.email:new` - most probably in a queue group - where you would replace email:new with whatever you chose as a task type.
+Your service must listen on `CHORIA_AJ.H.T.email:new` - most probably in a queue group - where you would replace email:new with whatever you chose as a task type. A handler that is registered with task type `""` will handle all tasks of all types and should listen on `CHORIA.AJ.H.T.catchall`.
 
 ### Tasks
 
