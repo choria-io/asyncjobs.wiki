@@ -17,6 +17,8 @@ client.Run(router)
 
 Here we register with the Router for tasks of type `email:new` that will call out via Request-Reply.
 
+If all your Handlers are of this type I strongly suggest investigating our [Docker Based Runner](Running-in-Docker) that can achieve this without writing any Go code.
+
 ## Protocol
 
 We implement a light-weight JSON + Headers protocol to communicate with remote services. They support returning errors including the `ErrTerminateTask` behavior.
