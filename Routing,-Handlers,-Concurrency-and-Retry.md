@@ -10,8 +10,6 @@ Below is a handler that sends an email, the task Payload is a serialized object 
 
 The Task handler then is a single-purpose piece of code capable of handling 1 type of Task.
 
-**NOTE**: Versions prior to 0.0.4 did not have the `log` argument.
-
 ```go
 func emailNewHandler(ctx context.Context, log asycjobs.Logger, task *asyncjobs.Task) (interface{}, error) {
 	// Parse the task payload into an email
