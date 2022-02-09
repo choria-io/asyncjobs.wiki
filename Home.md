@@ -11,6 +11,7 @@
 
  * [Task Lifecycle](Task-Lifecycle) - everything there is to know about Tasks
  * [Routing, Handlers, Concurrency and Retry](Routing,-Handlers,-Concurrency-and-Retry) - everything about processing tasks
+ * [Remote Request Reply Handlers](Remote-Request-Reply-Handlers) - supporting Handlers in other languages
  * [Lifecycle Events](Lifecycle-Events)
  * [Glossary of Terms](Glossary-of-Terms)
 
