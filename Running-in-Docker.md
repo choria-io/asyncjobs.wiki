@@ -2,6 +2,8 @@ We want to make it really easy to run handler services in Docker, toword that ve
 
 ## Preparing Handlers
 
+### Go Based
+
 The idea is that you would create a Handler per Go package, the packager will then pull in all the configured handlers into a small microservice.
 
 ```go
@@ -17,6 +19,10 @@ func AsyncJobHandler(ctx context.Context, log aj.Logger, task *aj.Task) (interfa
 ```
 
 Place this in any package you like, for example `git.example.com/example/email/new`. You can have many handlers, as long as they are in packages like here.
+
+### Other Languages
+
+Other languages are supported using NATS Request-Reply, implement them according to the protocol describe in [Remote Request-Reply Handlers](Remote-Request-Reply-Handlers).
 
 ## Packaging
 
@@ -35,13 +41,36 @@ tasks:
     remote: true
 ```
 
-The `asyncjobs` key is the version of `github.com/choria-io/asyncjobs` to use, this will default to the CLI version. We also set up a `remote: true` Task handler for `audit:log` Tasks, this will delegate to external processes, see [Remote Request Reply Handlers](Remote-Request-Reply-Handlers).
+The `asyncjobs` key is the version of `github.com/choria-io/asyncjobs` to use, this will default to the CLI version. 
+
+We also set up a `remote: true` Task handler for `audit:log` Tasks, this will delegate to external processes, see [Remote Request Reply Handlers](Remote-Request-Reply-Handlers).
 
 Next we create our package:
 
 ```
 $ ajc package docker
-INFO[20:01:31] Run docker build to build your package
+╭────────────────────────────────────────────────────────────────╮
+│                 Handler Microservice Settings                  │
+├────────────────────────────────┬───────────────────────────────┤
+│ Package Name                   │ git.example.com/example       │
+│ NATS Context Name              │ AJ_EMAIL                      │
+│ Work Queue                     │ EMAIL.                        │
+│ Task Handlers                  │ 2                             │
+│ github.com/choria-io/asyncjobs │ latest                        │
+╰────────────────────────────────┴───────────────────────────────╯
+
+╭───────────────────────────────────────────────────────────────────────────────╮
+│                      Handler Configuration and Packages                       │
+├───────────┬────────┬────────────────────────────────────────────────┬─────────┤
+│ Task Type │ Remote │ Package                                        │ Version │
+├───────────┼────────┼────────────────────────────────────────────────┼─────────┤
+│ email:new │ false  │ git.example.com/example/email/new.             │ v0.2.0  │
+│ audit:log │ true   │                                                │         │
+╰───────────┴────────┴────────────────────────────────────────────────┴─────────╯
+
+
+Build your container using 'docker build'
+
 $ ls -l
 total 12
 -rw-rw-r-- 1 rip rip  166 Feb  8 17:48 asyncjobs.yaml
