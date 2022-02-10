@@ -2,7 +2,9 @@ This is a basic walkthrough of publishing Tasks and handling them using the CLI.
 
 This is essentially the CLI version of [Introductory Golang Walkthrough](Introductory-Golang-Walkthrough).
 
-This guide is known to work with Release 0.0.1
+This guide is known to work with Release 0.0.4
+
+We have a similar [video walkthrough](https://www.youtube.com/watch?v=yRbPCpGsgq4) that discuss the CLI and related topics.
 
 ## Requirements
 
