@@ -29,10 +29,36 @@ Other languages are supported using NATS Request-Reply, implement them according
 In a empty directory create a file `asyncjobs.yaml` with the following content:
 
 ```yaml
+# The NATS Context to connect with.
+#
+# Same as NatsContext() client option
 nats: AJ_EMAIL
+
+# The Work Queue to consume.
+#
+# Same as BindWorkQueue() client option
 queue: EMAIL
+
+# The package name to generate
 name: git.example.com/example
+
+# The version of github.com/choria-io/asyncjobs to use,
+# something go get would accept. Defeaults to the same
+# as the CLI version
 asyncjobs: latest
+
+# Use the RetryLinearTenMinutes retry policy,
+#
+# Equivelant to client RetryBackoffPolicyName() option
+retry: 10m
+
+# Discard tasks that reach complete state.
+#
+# Same as DiscardTaskStates() client option
+discard:
+  - completed
+
+# List of Task handlers
 tasks:
   - type: email:new
     package: git.example.com/example/email/new
@@ -40,8 +66,6 @@ tasks:
   - type: audit:log
     remote: true
 ```
-
-The `asyncjobs` key is the version of `github.com/choria-io/asyncjobs` to use, this will default to the CLI version. 
 
 We also set up a `remote: true` Task handler for `audit:log` Tasks, this will delegate to external processes, see [Remote Request Reply Handlers](Remote-Request-Reply-Handlers).
 
@@ -120,3 +144,4 @@ A few environment variables can be set to influence the container:
 |`XDG_CONFIG_HOME`|The prefix for NATS Context configuration, defaults to `/handler/config`| |
 |`AJ_CONCURRENCY`|The number of workers to run, defaults to `runtime.NumCPU()`| |
 |`AJ_DEBUG`|Set to `1` to enable debug logging| |
+|`AJ_RETRY_POLICY`|Sets the Retry Backoff Policy, one of `10m`, `1h`, `1m`, `default`|`retry`|
