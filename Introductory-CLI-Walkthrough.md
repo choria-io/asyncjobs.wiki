@@ -11,7 +11,7 @@ We have a similar [video walkthrough](https://www.youtube.com/watch?v=yRbPCpGsgq
 You'll need the [NATS CLI](github.com/nats-io/natscli), an optional JetStream Server and the Async Jobs CLI,
 
 ```
-$ go install github.com/choria-io/asyncjobs/ajc@v0.0.1
+$ go install github.com/choria-io/asyncjobs/ajc@v0.0.4
 ```
 
 ### JetStream
