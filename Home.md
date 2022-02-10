@@ -3,7 +3,7 @@
 # Overview Topics
 
  * [Introductory Golang Walkthrough](Introductory-Golang-Walkthrough)
- * [Introductory CLI Walkthrough](Introductory-CLI-Walkthrough)
+ * [Introductory CLI Walkthrough](Introductory-CLI-Walkthrough) more detail in this [Video](https://www.youtube.com/watch?v=yRbPCpGsgq4)
  * [Running in Docker](Running-in-Docker)
  * [Feature List](Features)
 
