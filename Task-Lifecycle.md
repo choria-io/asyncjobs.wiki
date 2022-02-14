@@ -49,6 +49,7 @@ Tasks have a number of properties that can influence their processing:
 |`Type`  |A string like `email:new`, the task router would dispatch the Taek to any Handler like `email:new`, `email` or ``|
 |`Payload`|The content of the task which the handler can read to influence what it does|
 |`Deadline`|Before calling the Handler the Task Deadline will be checked, tasks past their Deadlne will not be processed|
+|`MaxTries`|Tasks that have already had this many tries will be terminated|
 
 Setting other properties on new Tasks should be avoided.
 
