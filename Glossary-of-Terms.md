@@ -37,3 +37,7 @@ Task have time stamps, statuses and more. See [Task Lifecycle](Task-Lifecycle).
 Events are small messages published to notify listeners about the state of changes. Today only Task State changes are reported, in future we will report more such as Processor start and stop etc.
 
 See [Lifecycle Events](Lifecycle-Events)
+
+## Scheduled Task
+
+A cron like schedule for creating tasks on demand. Requires the running of a Task Scheduler process.  See [Scheduled Tasks](Scheduled-Tasks)
