@@ -33,8 +33,28 @@ type ScheduledTask struct {
 }
 ```
 
-Valid schedules are like those for the common unix utility cron, including the syntaxes like `*/5` and so forth. Short cuts for `@yearly, `@monthly`, `@weekly`, `@daily` and `@hourly` are supported in addition to `@every 10m` where `10m` is a Go standard duration.
+Valid schedules are like those for the common unix utility cron, including the syntaxes like `*/5` and so forth. Short cuts for `@yearly`, `@monthly`, `@weekly`, `@daily` and `@hourly` are supported in addition to `@every 10m` where `10m` is a Go standard duration.
 
+
+## Go API
+
+Adding and loading Scheduled Tasks is a lot like a normal task:
+
+```go
+client, _ := aj.NewClient(asyncjobs.NatsContext("AJC"))
+
+// The deadline being an hour from now will result in a Schedule Task with a 1 hour deadline set
+task, _ := aj.NewTask("email:monthly", nil, aj.TaskDeadlin(time.Now().Add(time.Hour)))
+
+// Create the schedule
+err := client.NewScheduledTask("EMAIL_MONTHLY_UPDATE", "@monthly", "EMAIL", task)
+
+// Load it
+st, _ := client.LoadScheduledTaskByName("EMAIL_MONTHLY_UPDATE")
+
+// Remove it
+err = client.RemoveScheduledTask("EMAIL_MONTHLY_UPDATE")
+```
 
 ## CLI management
 
@@ -100,3 +120,35 @@ $ ajc task cron viww EMAIL_MONTHLY_UPDATE --json
 }
 ```
 
+## Running the Scheduler
+
+Each scheduler needs a, ideally unique, name. This will be used in some logs and in leader elections.
+
+```
+$ ajc task cron scheduler $(hostname -f) --monitor 8080 --context AJC
+INFO[19:21:29] Starting leader election as dev1.example.net
+INFO[19:21:29] Registered a new item EMAIL_MONTHLY_UPDATE on queue EMAIL: 0 0 1 * *
+INFO[19:21:29] Loaded 1 scheduled task(s)
+INFO[19:21:42] Became leader, tasks will be scheduled
+```
+
+As Scheduled jobs are added or removed logs will be logged and updates about scheduling tasks will be shown.  Prometheus metrics is on port 8080 in `/metrics`.
+
+As many schedulers as you want, they will do leader elections, all will log Schedule updates but only one will create Tasks.
+
+When running `ajc info` will have some details:
+
+```
+$ ajc info
+...
+Leader Elections:
+
+         Entries: 1 @ 139 B
+    Memory Based: false
+        Replicas: 1
+       Elections:
+                  task_scheduler: dev1.example.net
+...
+```
+
+Here we see the current leader of the `task_scheduler` election group is the instance above.
