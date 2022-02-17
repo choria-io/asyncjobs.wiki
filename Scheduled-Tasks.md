@@ -1,4 +1,4 @@
-The Task Scheduler allows you to create a Cron like entry that will create Tasks on demand.
+The Task Scheduler allows you to create cron like entries that will create Tasks on demand.
 
 This requires a seperate process to be run that will supervise the configured schedules and create the tasks.  We have such a Scheduler built into the `ajc` binary deployable in any container manager.
 
