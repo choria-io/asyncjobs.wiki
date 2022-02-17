@@ -33,6 +33,15 @@ See [Task Lifecycle](https://github.com/choria-io/asyncjobs/wiki/Task-Lifecycle)
 ### Storage
 
 * Replicated storage using RAFT protocol within JetStream Streams, disk based or memory based
+* KV for configuration and schedule storage
+* KV for leader elections
+
+### Scheduled Tasks
+
+* Cron like schedules creating tasks on demand
+* HA capable Scheduler process integrated with `ajc`
+* Prometheus monitoring
+* CLI CRUD operations via `ajc task cron`
 
 ### Misc
 
@@ -46,6 +55,7 @@ See [Task Lifecycle](https://github.com/choria-io/asyncjobs/wiki/Task-Lifecycle)
 * Watch task processing
 * Process tasks via shell commands
 * CRUD on Tasks store or individual Task
+* CRUD on Scheduled Tasks
 
 ## Planned Features
 
