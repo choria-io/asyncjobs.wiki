@@ -132,7 +132,7 @@ INFO[19:21:42] Became leader, tasks will be scheduled
 
 As Scheduled jobs are added or removed logs will be logged and updates about scheduling tasks will be shown.  Prometheus metrics is on port 8080 in `/metrics`.
 
-You can run as many schedulers as you want, they will do leader elections, all will log Schedule updates but only one will create Tasks. **NOTE** there's a chance that during a leadership change some tasks will not be scheduled.
+You can run as many schedulers as you want, they will do leader elections, all will log Schedule updates but only one will create Tasks. **NOTE** there's a chance that during a leadership change some tasks will not be scheduled, this is something we will resolve later.
 
 When running `ajc info` will have some details:
 
