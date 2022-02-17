@@ -4,8 +4,6 @@ This requires a seperate process to be run that will supervise the configured sc
 
 The scheduler we provide support being deployed in a highly-available cluster, they will perform leader election with one of the cluster scheduling tasks. There is no need to restart or signal these schedulers as tasks are added, removed or updated.
 
-**NOTE:** Documentation in progress and the feature is not yet released
-
 ## Schedule Overview
 
 A Scheduled task takes a Cron like Schedule and some Task related properties and will then create new jobs on demand using those properties as templates.
