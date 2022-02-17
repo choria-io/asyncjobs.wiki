@@ -43,6 +43,8 @@ See [Task Lifecycle](https://github.com/choria-io/asyncjobs/wiki/Task-Lifecycle)
 * Prometheus monitoring
 * CLI CRUD operations via `ajc task cron`
 
+See [Scheduled Tasks](Scheduled-Tasks)
+
 ### Misc
 
 * Supports NATS Contexts for connection configuration
