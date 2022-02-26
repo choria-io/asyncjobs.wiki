@@ -4,7 +4,7 @@ We publish Helm charts to deploy the system to Kubernetes.
 
 ### NATS Server with JetStream
 
-You need a NATS JetStream server, if you are a Choria User you can enable [Choria Stream](https://choria.io/docs/streams/) otherwise the NATS Community has their own [NATS Helm Charts](https://choria.io/docs/streams/).
+You need a NATS JetStream server, if you are a Choria User you can enable [Choria Streams](https://choria.io/docs/streams/) otherwise the NATS Community has their own [NATS Helm Charts](https://choria.io/docs/streams/).
 
 ### Connection Context
 
