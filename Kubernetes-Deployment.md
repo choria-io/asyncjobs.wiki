@@ -60,5 +60,5 @@ taskScheduler:
 We reference the secret added earlier.
 
 ```
-$ helm install --namespace choria --values asyncjobs-task-scheduler-values.yaml task-scheduler choria/asyncjobs-task-scheduler
+$ helm install --namespace asyncjobs --values asyncjobs-task-scheduler-values.yaml task-scheduler choria/asyncjobs-task-scheduler
 ```
