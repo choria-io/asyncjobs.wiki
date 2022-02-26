@@ -120,6 +120,8 @@ $ ajc task cron viww EMAIL_MONTHLY_UPDATE --json
 
 ## Running the Scheduler
 
+You can [Deploy to Kubernetes](Kubernetes-Deployment) using our Helm Charts, or run anywhere else as per below guide.
+
 Each scheduler needs an, ideally unique, name. This will be used in some logs and in leader elections.
 
 ```
