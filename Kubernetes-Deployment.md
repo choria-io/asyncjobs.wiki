@@ -49,7 +49,7 @@ image:
   tag: 0.0.6
 
 taskScheduler:
-  sslSecret: task-scheduler-tls
+  contextSecret: task-scheduler-tls
   context:
     url: nats://broker-broker-ss:4222
     ca: /etc/asyncjobs/secret/ca.crt
