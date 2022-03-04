@@ -71,7 +71,7 @@ tasks:
 
 We set up a `remote: true` Task handler for `audit:log` Tasks, this will delegate to external processes, see [Remote Request Reply Handlers](Remote-Request-Reply-Handlers).
 
-The `webhook:call` Task handler is a shell script that should exist in `commands/webhook/call.sh`, it will be copied into the container.
+The `webhook:call` Task handler is a shell script that should exist in `commands/webhook/call.sh`, it will be copied into the container. It's most likely you will need dependencies not in the default container, I suggest using the generated one as a `FROM` container to derive one with your dependencies met via the alpine package system.
 
 Next we create our package:
 
