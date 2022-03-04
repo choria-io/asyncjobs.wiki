@@ -65,9 +65,13 @@ tasks:
     version: v0.2.0
   - type: audit:log
     remote: true
+  - type: webhook:call
+    command: webhook/call.sh
 ```
 
-We also set up a `remote: true` Task handler for `audit:log` Tasks, this will delegate to external processes, see [Remote Request Reply Handlers](Remote-Request-Reply-Handlers).
+We set up a `remote: true` Task handler for `audit:log` Tasks, this will delegate to external processes, see [Remote Request Reply Handlers](Remote-Request-Reply-Handlers).
+
+The `webhook:call` Task handler is a shell script that should exist in `commands/webhook/call.sh`, it will be copied into the container.
 
 Next we create our package:
 
@@ -83,15 +87,16 @@ $ ajc package docker
 │ github.com/choria-io/asyncjobs │ latest                        │
 ╰────────────────────────────────┴───────────────────────────────╯
 
-╭───────────────────────────────────────────────────────────────────────────────╮
-│                      Handler Configuration and Packages                       │
-├───────────┬────────┬────────────────────────────────────────────────┬─────────┤
-│ Task Type │ Remote │ Package                                        │ Version │
-├───────────┼────────┼────────────────────────────────────────────────┼─────────┤
-│ email:new │ false  │ git.example.com/example/email/new              │ v0.2.0  │
-│ audit:log │ true   │                                                │         │
-╰───────────┴────────┴────────────────────────────────────────────────┴─────────╯
-
+╭───────────────────────────────────────────────────────────────────────────────────────────────╮
+│                              Handler Configuration and Packages                               │
+├──────────────┬───────────────────────┬────────────────────────────────────────────────────────┤
+│ Task Type    │ Handler Kind          │ Detail                                                 │
+├──────────────┼───────────────────────┼────────────────────────────────────────────────────────┤
+│ email:new    │ Go Package            │ git.example.com/example/email/new@v0.2.0               │
+│ webhook:call │ External Command      │ webhook/call.sh                                        │
+│ audit:log    │ Request-Reply Service │ CHORIA_AJ.H.T.audit:log                                │
+╰──────────────┴───────────────────────┴────────────────────────────────────────────────────────╯
+```
 
 Build your container using 'docker build'
 
