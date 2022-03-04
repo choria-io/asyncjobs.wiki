@@ -96,7 +96,6 @@ $ ajc package docker
 │ webhook:call │ External Command      │ webhook/call.sh                                        │
 │ audit:log    │ Request-Reply Service │ CHORIA_AJ.H.T.audit:log                                │
 ╰──────────────┴───────────────────────┴────────────────────────────────────────────────────────╯
-```
 
 Build your container using 'docker build'
 
@@ -105,6 +104,7 @@ total 12
 -rw-rw-r-- 1 rip rip  166 Feb  8 17:48 asyncjobs.yaml
 -rw-r--r-- 1 rip rip  713 Feb  8 20:01 Dockerfile
 -rw-r--r-- 1 rip rip 2540 Feb  8 20:01 main.go
+drwxrwxr-x 3 rip rip   19 Feb  8 17:48 commands
 ```
 
 You see we have a `main.go` that will be built into a container:
