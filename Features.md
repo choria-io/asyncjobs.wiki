@@ -7,6 +7,7 @@ JetStream enables, so there might be some churn in the feature set here.
 * Ability to retry a Task that has already been completed or failed
 * Task deduplication
 * Deadline per task - after this time the task will not be processed
+* Tasks can depend on other tasks (since `0.0.8`)
 * Max tries per task, capped to the queue tries
 * Task state tracked throughout it's lifecycle
 * [K-Sortable](https://github.com/segmentio/ksuid) Task GUIDs
