@@ -50,6 +50,8 @@ Tasks have a number of properties that can influence their processing:
 |`Payload`|The content of the task which the handler can read to influence what it does|
 |`Deadline`|Before calling the Handler the Task Deadline will be checked, tasks past their Deadlne will not be processed|
 |`MaxTries`|Tasks that have already had this many tries will be terminated, defaults to 10 since `0.0.8`|
+|`Dependencies`|Task IDs that should all complete succesfully before this task will run, since `0.0.8`|
+|`LoadDependencies`|For tasks with Dependencies, load dependency `TaskResults` into `DependencyResults` before calling a handler, since `0.0.8`|
 
 Setting other properties on new Tasks should be avoided.
 
