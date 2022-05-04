@@ -49,7 +49,7 @@ Tasks have a number of properties that can influence their processing:
 |`Type`  |A string like `email:new`, the task router would dispatch the Taek to any Handler like `email:new`, `email` or ``|
 |`Payload`|The content of the task which the handler can read to influence what it does|
 |`Deadline`|Before calling the Handler the Task Deadline will be checked, tasks past their Deadlne will not be processed|
-|`MaxTries`|Tasks that have already had this many tries will be terminated|
+|`MaxTries`|Tasks that have already had this many tries will be terminated, defaults to 10 since `0.0.8`|
 
 Setting other properties on new Tasks should be avoided.
 
@@ -81,6 +81,8 @@ Tasks have many possible states and the processor will update the task as it tra
 |`TaskStateTerminated`|A handler returned an `ErrTerminateTask` error and so will not be retried again|
 |`TaskStateCompleted`|Succesful completed task|
 |`TaskStateQueueError`|Task was created but the Work Queue entry could not be made|
+|`TaskStateBlocked`|When a Task is waiting on it's dependencies (since `0.0.8`)|
+|`TaskStateUnreachable`|When a Task cannot execute because a dependent task failed (since `0.0.8`)|
 
 Some termination states like when a Queue is configured to only keep Tasks for 5 Hours but a task has had no processor for that entire period will not be reflected in the task state - the task will simply be orphaned.
 
