@@ -1,0 +1,1 @@
+**NOTE**: Documentation is moving to a new location, the information here is now old and kept here to keep links valid.  Please visit https://choria-io.github.io/asyncjobs/
